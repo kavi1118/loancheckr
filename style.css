@@ -1,0 +1,277 @@
+/* --- Variables & Theming --- */
+:root {
+    /* Light Theme (Default) */
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-gradient: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    --card-bg: rgba(255, 255, 255, 0.90);
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --input-bg: #fff;
+    --input-border: #d1d5db;
+    --success-color: #065f46;
+    --success-bg: #d1fae5;
+    --error-color: #991b1b;
+    --error-bg: #fee2e2;
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Dark Theme Variables triggered by data attribute */
+[data-theme="dark"] {
+    --bg-gradient: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+    --card-bg: rgba(31, 41, 55, 0.95);
+    --text-main: #f9fafb;
+    --text-muted: #9ca3af;
+    --input-bg: #374151;
+    --input-border: #4b5563;
+    --success-color: #34d399;
+    --success-bg: #064e3b;
+    --error-color: #f87171;
+    --error-bg: #7f1d1d;
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Global Reset & Body Setup --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    transition: background 0.4s ease;
+}
+
+/* --- Dark Mode Toggle UI --- */
+.theme-switch-wrapper {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+}
+.theme-switch-wrapper em {
+    margin-left: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-style: normal;
+}
+.theme-switch {
+    display: inline-block;
+    height: 24px;
+    position: relative;
+    width: 44px;
+}
+.theme-switch input {
+    display: none;
+}
+.slider {
+    background-color: #cbd5e1;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: 0.4s;
+}
+.slider:before {
+    background-color: #fff;
+    bottom: 3px;
+    content: "";
+    height: 18px;
+    left: 4px;
+    position: absolute;
+    transition: 0.4s;
+    width: 18px;
+}
+input:checked + .slider { background-color: var(--primary-color); }
+input:checked + .slider:before { transform: translateX(18px); }
+.slider.round { border-radius: 24px; }
+.slider.round:before { border-radius: 50%; }
+
+/* --- Card & Typography Layout --- */
+.card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 480px;
+    backdrop-filter: blur(12px); /* Glassmorphism effect */
+    transition: all 0.3s ease;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+/* --- Form Fields & Validation Highlights --- */
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+.form-row .form-group {
+    flex: 1; /* Split row evenly */
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--input-border);
+    border-radius: 10px;
+    background: var(--input-bg);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+/* Input Focus Ring */
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+/* Input Error Warnings (HTML5 Invalid state) */
+.error-msg {
+    color: var(--error-color);
+    font-size: 0.75rem;
+    position: absolute;
+    bottom: -20px;
+    left: 4px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+/* Show error when an input has data but fails requirements */
+input:invalid:not(:placeholder-shown) { border-color: var(--error-color); }
+input:invalid:not(:placeholder-shown) + .error-msg { opacity: 1; }
+
+/* --- Buttons --- */
+.button-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+button {
+    flex: 1;
+    padding: 0.85rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px); /* Lift element up slightly */
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-main);
+    border: 1.5px solid var(--input-border);
+}
+
+.btn-secondary:hover {
+    background: var(--input-bg);
+}
+
+/* --- Result Box Area --- */
+.result-box {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    /* CSS Animation to fade in */
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.result-box.hidden { display: none; }
+
+.result-success {
+    background: var(--success-bg);
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+.result-error {
+    background: var(--error-bg);
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+}
+
+.result-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* Small separator for bonus EMI field */
+.emi-text {
+    font-size: 0.95rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid currentColor;
+    opacity: 0.9;
+}
+
+/* --- Keyframe Animations --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Setup responsive scale down for mobile devices */
+@media (max-width: 480px) {
+    .form-row { flex-direction: column; gap: 0; }
+    .theme-switch-wrapper { top: 10px; right: 20px; }
+}
